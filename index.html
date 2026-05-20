@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promoredhan K G | ECE & AI Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0b0f1a;
+            --text-color: #ffffff;
+            --text-muted: #a0aabf;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-hover: rgba(255, 255, 255, 0.1);
+            --accent-color: #00d2ff;
+            --secondary-color: #3a7bd5;
+            --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+        }
+
+        body.light-mode {
+            --bg-color: #f0f2f5;
+            --text-color: #1a1a1a;
+            --text-muted: #4a5568;
+            --glass-bg: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --glass-hover: rgba(255, 255, 255, 0.8);
+            --accent-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Animated Background Blobs */
+        .blob-container {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            filter: blur(90px);
+            opacity: 0.6;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            animation: move 20s infinite alternate linear;
+        }
+        
+        .blob-1 { width: 600px; height: 600px; background: linear-gradient(45deg, var(--accent-color), transparent); top: -10%; left: -10%; }
+        .blob-2 { width: 500px; height: 500px; background: linear-gradient(45deg, var(--secondary-color), transparent); bottom: -10%; right: -10%; animation-delay: -5s; }
+
+        @keyframes move {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(150px, 150px) scale(1.2); }
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+        }
+
+        .logo { font-weight: 700; font-size: 1.2rem; letter-spacing: 1px; color: var(--accent-color); }
+        .theme-btn { background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-color); cursor: pointer; font-size: 1.2rem; width: 45px; height: 45px; display: grid; place-items: center; border-radius: 50%; }
+        .theme-btn:hover { transform: scale(1.1); }
+
+        main { max-width: 1200px; margin: 0 auto; padding: 140px 20px 60px; }
+
+        .hero { display: flex; align-items: center; justify-content: space-between; gap: 50px; margin-bottom: 100px; }
+        .hero-text { flex: 1.2; }
+        .hero-text h1 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 5px; }
+        .hero-text h2 { color: var(--accent-color); font-weight: 600; font-size: 1.5rem; margin-bottom: 20px; }
+        
+        .contact-info { margin-bottom: 20px; font-size: 0.95rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 8px; }
+        .contact-info i { color: var(--accent-color); width: 20px; }
+        .contact-info a { color: inherit; text-decoration: none; transition: color 0.3s; }
+        .contact-info a:hover { color: var(--accent-color); }
+
+        .hero-text p.about { line-height: 1.7; opacity: 0.9; margin-bottom: 30px; text-align: justify; }
+        
+        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; }
+        .btn { padding: 12px 28px; border-radius: 12px; text-decoration: none; color: var(--text-color); font-weight: 600; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s ease; }
+        .btn-primary { background: linear-gradient(45deg, var(--accent-color), var(--secondary-color)); color: #fff; border: none; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0, 210, 255, 0.3); }
+        .btn-secondary:hover { background: var(--glass-hover); transform: translateY(-3px); }
+
+        .hero-img-container { flex: 0.8; display: flex; justify-content: center; position: relative; }
+        .profile-img { width: 350px; height: 350px; object-fit: cover; border-radius: 30%; border: 4px solid var(--glass-border); box-shadow: 0 20px 50px rgba(0,0,0,0.4); animation: float 6s ease-in-out infinite; }
+
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+
+        .section-title { text-align: center; margin: 80px 0 40px; font-size: 2.5rem; position: relative; }
+        .section-title span { color: var(--accent-color); }
+
+        .skills-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .skill-box { padding: 25px; border-radius: 15px; }
+        .skill-box h3 { margin-bottom: 15px; display: flex; align-items: center; gap: 10px; color: var(--accent-color); }
+        .tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+        .tag { background: var(--glass-bg); border: 1px solid var(--glass-border); padding: 8px 15px; border-radius: 20px; font-size: 0.9rem; font-weight: 500; transition: all 0.3s ease; }
+        .tag:hover { background: var(--accent-color); color: #fff; border-color: var(--accent-color); transform: translateY(-2px); }
+        .target-skill .tag { border-color: var(--secondary-color); border-style: dashed; }
+
+        .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .edu-card { padding: 30px; text-align: center; transition: transform 0.1s ease-out; }
+        .edu-card i { font-size: 2.5rem; margin-bottom: 15px; color: var(--accent-color); }
+        .percentage { display: inline-block; margin-top: 15px; padding: 5px 15px; background: var(--accent-color); color: #fff; font-weight: 700; border-radius: 50px; font-size: 0.9rem; }
+
+        .project-card { display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; margin-bottom: 30px; }
+        .project-img { width: 100%; height: 350px; object-fit: cover; border-bottom: 1px solid var(--glass-border); background-color: #111; }
+        .project-info { padding: 30px; }
+        .project-info h3 { font-size: 1.8rem; margin-bottom: 10px; color: var(--accent-color); }
+        .project-info p { color: var(--text-muted); margin-bottom: 20px; text-align: justify; }
+
+        .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 25px; }
+        .cert-card { padding: 25px; border-radius: 15px; display: flex; flex-direction: column; gap: 15px; transition: transform 0.3s ease; }
+        .cert-card:hover { transform: translateY(-5px); background: var(--glass-hover); }
+        .cert-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; border: 1px solid var(--glass-border); }
+        .cert-card h3 { font-size: 1.2rem; color: var(--accent-color); line-height: 1.3; }
+        .cert-card .issuer { font-size: 0.85rem; font-weight: 600; color: var(--text-color); opacity: 0.8; }
+        .cert-card p { font-size: 0.9rem; color: var(--text-muted); text-align: justify; line-height: 1.6; }
+
+        .pdf-btn { display: inline-block; margin-top: 10px; padding: 8px 15px; background: rgba(0, 210, 255, 0.1); border: 1px solid var(--accent-color); color: var(--accent-color); border-radius: 8px; text-decoration: none; font-size: 0.85rem; text-align: center; transition: 0.3s; }
+        .pdf-btn:hover { background: var(--accent-color); color: #fff; }
+
+        .contact-section { max-width: 600px; margin: 0 auto; padding: 40px; border-radius: 20px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.9rem; }
+        .form-control { width: 100%; padding: 12px 15px; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: var(--text-color); font-family: inherit; transition: all 0.3s; }
+        body.light-mode .form-control { background: rgba(255, 255, 255, 0.5); }
+        .form-control:focus { outline: none; border-color: var(--accent-color); box-shadow: 0 0 10px rgba(0, 210, 255, 0.2); }
+        textarea.form-control { resize: vertical; min-height: 120px; }
+        .submit-btn { width: 100%; justify-content: center; cursor: pointer; font-size: 1rem; margin-top: 10px; }
+
+        footer { text-align: center; padding: 40px; opacity: 0.7; font-size: 0.9rem; margin-top: 50px; }
+
+        @media (max-width: 968px) {
+            .hero { flex-direction: column-reverse; text-align: center; }
+            .contact-info { align-items: center; }
+            .btn-group { justify-content: center; }
+            .hero-text p.about { text-align: center; }
+            .profile-img { width: 280px; height: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <nav class="glass">
+        <div class="logo">P K G.</div>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle Theme">
+            <i class="fas fa-moon"></i>
+        </button>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Promoredhan K G</h1>
+                <h2>B.E. ECE Student | AI Enthusiast & Hardware Innovator</h2>
+                
+                <div class="contact-info">
+                    <span><i class="fas fa-envelope"></i> <a href="mailto:kgredhan008@gmail.com">kgredhan008@gmail.com</a></span>
+                    <span><i class="fas fa-phone-alt"></i> +91 7708696249</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Rasipuram, Namakkal, TN - 637408</span>
+                    <span><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/promoredhan-k-g-1698a43a6" target="_blank">LinkedIn Profile</a></span>
+                </div>
+
+                <p class="about">I am an aspiring Electronics and Communication Engineer driven by a deep curiosity for how intelligence can be embedded into the physical world. Currently pursuing my B.E. at Sri Ramakrishna Institute of Technology, my passion lies at the dynamic intersection of hardware architecture and Artificial Intelligence. To actively build this foundation, I am exploring Python through NIELIT, advancing my knowledge in Full Stack and Data Analytics via NoviTech, and applying core concepts through an ongoing virtual internship in Embedded Systems and IoT with Maincrafts Technology.</p>
+                
+                <div class="btn-group">
+                    <a href="#projects" class="btn btn-primary"><i class="fas fa-microchip"></i> View Projects</a>
+                    <a href="Resume.pdf" target="_blank" class="glass btn btn-secondary"><i class="fas fa-download"></i> Download Resume</a>
+                </div>
+            </div>
+            
+            <div class="hero-img-container">
+                <img src="profile.jpg" onerror="this.src='https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&q=80&w=800';" alt="Promoredhan K G" class="profile-img">
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Technical <span>Skills</span></h2>
+            <div class="skills-container">
+                <div class="glass skill-box">
+                    <h3><i class="fas fa-code"></i> Programming & AI</h3>
+                    <div class="tag-cloud">
+                        <span class="tag">C & C++</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Generative AI Concepts</span>
+                        <span class="tag">Cloud Computing Basics</span>
+                        <span class="tag">Machine Learning Basics</span>
+                    </div>
+                </div>
+
+                <div class="glass skill-box">
+                    <h3><i class="fas fa-memory"></i> Hardware & ECE</h3>
+                    <div class="tag-cloud">
+                        <span class="tag">IoT Architecture</span>
+                        <span class="tag">Circuit Analysis</span>
+                        <span class="tag">Arduino</span>
+                        <span class="tag">Embedded Systems</span>
+                        <span class="tag">Sensors Integration</span>
+                    </div>
+                </div>
+
+                <div class="glass skill-box">
+                    <h3><i class="fas fa-tools"></i> Developer Tools</h3>
+                    <div class="tag-cloud">
+                        <span class="tag">VS Code</span>
+                        <span class="tag">Git & GitHub</span>
+                        <span class="tag">AutoCAD</span>
+                        <span class="tag">MATLAB</span>
+                        <span class="tag">ChatGPT Prompting</span>
+                        <span class="tag">Adobe Creative Suite</span>
+                    </div>
+                </div>
+
+                <div class="glass skill-box target-skill">
+                    <h3><i class="fas fa-rocket"></i> Target Skills</h3>
+                    <div class="tag-cloud">
+                        <span class="tag">Data Structures (DSA)</span>
+                        <span class="tag">Embedded C</span>
+                        <span class="tag">Agile Methodologies</span>
+                        <span class="tag">PCB Design Basics</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title">Featured <span>Projects</span></h2>
+            
+            <div class="glass project-card">
+                <img src="Air Quality Monitoring system (1).png" alt="Air Quality Monitoring System Circuit" class="project-img" style="object-fit: contain; padding: 20px;">
+                <div class="project-info">
+                    <h3>Air Quality Monitoring System (IoT)</h3>
+                    <p style="color: var(--accent-color); font-weight: 600; font-size: 0.9rem; margin-top: -5px; margin-bottom: 15px;">Tools: Arduino Uno, Gas Sensor (MQ Series), 16x2 LCD, Piezo Buzzer, Embedded C, Tinkercad</p>
+                    <p>Designed and simulated a comprehensive Air Quality Monitoring System utilizing an Arduino Uno microcontroller. This project integrates core ECE hardware components with embedded software logic to detect and alert users of harmful environmental gases in real-time. By interfacing a high-sensitivity gas sensor with the Arduino, the system continuously samples ambient air quality data. The analog signals are processed, mapped to readable metrics, and dynamically displayed on a 16x2 LCD screen for immediate visual feedback. Successfully prototyping this on Tinkercad solidified my practical skills in circuit design, breadboarding, sensor calibration, and embedded C programming.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Educational <span>History</span></h2>
+            <div class="edu-grid">
+                <div class="glass edu-card">
+                    <i class="fa-solid fa-school"></i>
+                    <h3>10th Standard</h3>
+                    <p>Sri Vidya Mandir Matric Hr. Sec. School</p>
+                    <div class="percentage">93.20%</div>
+                </div>
+                <div class="glass edu-card">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <h3>Higher Secondary</h3>
+                    <p>SRV Boys Hr. Sec. School</p>
+                    <div style="margin-top: 10px;">
+                        <span class="percentage" style="background: var(--secondary-color);">11th: 89.16%</span>
+                        <span class="percentage">12th: 84.83%</span>
+                    </div>
+                </div>
+                <div class="glass edu-card">
+                    <i class="fa-solid fa-microchip"></i>
+                    <h3>B.E. ECE</h3>
+                    <p>Sri Ramakrishna Institute of Technology</p>
+                    <div class="percentage">Batch 2025 - 2029</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Certifications & <span>Awards</span></h2>
+            <div class="cert-grid">
+                
+                <div class="glass cert-card">
+                    <img src="Participation (3).png" alt="AWS Certificate">
+                    <div>
+                        <h3>Fundamentals of Machine Learning and AI</h3>
+                        <span class="issuer">Amazon Web Services (AWS)</span>
+                    </div>
+                    <p>Earning a credential directly from AWS demonstrates a solid foundational understanding of how AI models are developed and deployed at scale. This equips me with the knowledge of core AI concepts and cloud-based machine learning pipelines.</p>
+                </div>
+
+                <div class="glass cert-card">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800" alt="NPTEL Certificate">
+                    <div>
+                        <h3>Design Thinking - A Primer (Elite)</h3>
+                        <span class="issuer">IIT Madras / NPTEL (Score: 76%)</span>
+                    </div>
+                    <p>Highlights a strong foundation in structured problem-solving and innovation methodologies. This course equipped me with the analytical tools to empathize with end-users and ideate effectively.</p>
+                    <a href="NOC26MG51S45370206303338244.pdf" target="_blank" class="pdf-btn"><i class="fas fa-file-pdf"></i> View Official PDF</a>
+                </div>
+
+                <div class="glass cert-card">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800" alt="IBM Certificate">
+                    <div>
+                        <h3>Enterprise Design Thinking Practitioner</h3>
+                        <span class="issuer">IBM SkillsBuild</span>
+                    </div>
+                    <p>Demonstrates a practical understanding of industry-standard design methodologies used by top global tech companies. Proves my ability to collaborate across multidisciplinary teams.</p>
+                    <a href="EnterpriseDesignThinkingPractitioner_Badge20251211-29-7nyguy.pdf" target="_blank" class="pdf-btn"><i class="fas fa-file-pdf"></i> View Official PDF</a>
+                </div>
+
+                <div class="glass cert-card">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32d7?auto=format&fit=crop&q=80&w=800" alt="IIT Bombay E-Cell">
+                    <div>
+                        <h3>Illuminate Entrepreneurship Bootcamp</h3>
+                        <span class="issuer">E-Cell, IIT Bombay</span>
+                    </div>
+                    <p>This bootcamp fostered my entrepreneurial mindset, teaching me how to evaluate market needs, develop sustainable business models, and pitch innovative technical concepts.</p>
+                    <a href="Promoredhan K G_Participant IIT Bombay workshop.pdf" target="_blank" class="pdf-btn"><i class="fas fa-file-pdf"></i> View Official PDF</a>
+                </div>
+
+                <div class="glass cert-card">
+                    <img src="IMG-20260520-WA0025.jpg" alt="Kaalaikathir Award">
+                    <div>
+                        <h3>1st Prize — State Level GK Quiz</h3>
+                        <span class="issuer">Kaalaikathir & Sri Krishna Institutions</span>
+                    </div>
+                    <p>Awarded 1st Prize in a competitive General Knowledge quiz. This demonstrates my intellectual curiosity, rapid cognitive processing under pressure, and habit of continuous, multidisciplinary learning.</p>
+                </div>
+
+                <div class="glass cert-card">
+                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=800" alt="Cambridge Certificate">
+                    <div>
+                        <h3>Linguaskill Business Certification</h3>
+                        <span class="issuer">Cambridge University Press (Level B1/B2)</span>
+                    </div>
+                    <p>Showcases a strong command of professional English communication, achieving a highly proficient B2 level in Speaking. Validates my readiness for the corporate engineering world.</p>
+                    <a href="LB0000007049-1.pdf" target="_blank" class="pdf-btn"><i class="fas fa-file-pdf"></i> View Official PDF</a>
+                </div>
+
+                <div class="glass cert-card">
+                    <img src="TEDxSRIT_Certificate_PROMOREDHAN_K_G_page-0001.jpg" alt="TEDx Certificate">
+                    <div>
+                        <h3>TEDxSRIT Participation</h3>
+                        <span class="issuer">TEDxSRIT - "Human in the Loop"</span>
+                    </div>
+                    <p>Engaging with thought leaders at this event broadened my perspective beyond technical circuitry, reinforcing the importance of building AI models that augment human capabilities ethically.</p>
+                </div>
+
+                <div class="glass cert-card">
+                    <img src="58f0e412-0b3a-11f1-bb80-3326f279e1e4 (1).pdf" onerror="this.src='https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=800';" alt="ASME Certificate">
+                    <div>
+                        <h3>ASME EFx SRIT 2026</h3>
+                        <span class="issuer">American Society of Mechanical Engineers</span>
+                    </div>
+                    <p>Provided valuable exposure to holistic system design, hands-on technical workshops, and interdisciplinary teamwork, which are essential skills for developing integrated smart hardware.</p>
+                    <a href="58f0e412-0b3a-11f1-bb80-3326f279e1e4 (1).pdf" target="_blank" class="pdf-btn"><i class="fas fa-file-pdf"></i> View Official PDF</a>
+                </div>
+
+                <div class="glass cert-card">
+                    <img src="IMG-20260417-WA0003.jpg" alt="Grammar Certificate">
+                    <div>
+                        <h3>Certificate of Excellence - Grammar</h3>
+                        <span class="issuer">Sri Ramakrishna Institute of Technology</span>
+                    </div>
+                    <p>Awarded for achieving outstanding performance in the institutional Grammar Test. This proficiency ensures that my technical documentation and code comments are articulated with utmost clarity.</p>
+                </div>
+
+                <div class="glass cert-card">
+                    <img src="IMG_20260510_143605.jpg" alt="Human Values Certificate">
+                    <div>
+                        <h3>Universal Human Values Test</h3>
+                        <span class="issuer">Sri Ramakrishna Institute of Technology</span>
+                    </div>
+                    <p>Demonstrates a strong commitment to ethical principles and responsible conduct. This highlights my dedication to professional integrity in approaching complex engineering challenges.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Get In <span>Touch</span></h2>
+            <div class="glass contact-section">
+                <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Form functionality can be connected to a backend later!');">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" class="form-control" placeholder="Hello Promoredhan, I would like to discuss..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary submit-btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Promoredhan K G | Aspiring ECE & AI Engineer</p>
+    </footer>
+
+    <script>
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const icon = themeToggle.querySelector('i');
+
+        const storedTheme = localStorage.getItem('theme');
+        if (storedTheme === 'light' || (!storedTheme && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+            body.classList.add('light-mode');
+            icon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            if (body.classList.contains('light-mode')) {
+                icon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('theme', 'light');
+            } else {
+                icon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Mouse Parallax for Education Cards (Desktop Only)
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth > 768) {
+                const cards = document.querySelectorAll('.edu-card');
+                const x = (e.clientX / window.innerWidth) - 0.5;
+                const y = (e.clientY / window.innerHeight) - 0.5;
+
+                cards.forEach(card => {
+                    card.style.transform = `translate(${x * 20}px, ${y * 20}px)`;
+                });
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth <= 768) {
+                const cards = document.querySelectorAll('.edu-card');
+                cards.forEach(card => card.style.transform = 'none');
+            }
+        });
+    </script>
+</body>
+</html>
